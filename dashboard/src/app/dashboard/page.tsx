@@ -1,10 +1,10 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { ScanResult, DashboardKPIs, Toast, DrawerData } from '../types';
-import { api } from '../lib/api';
-import { RiskChip } from '../components/RiskChip';
-import { LiveClock, FormattedDate } from '../components/Timestamp';
+import { ScanResult, DashboardKPIs, Toast, DrawerData } from '../../types';
+import { api } from '../../lib/api';
+import { RiskChip } from '../../components/RiskChip';
+import { LiveClock, FormattedDate } from '../../components/Timestamp';
 
 // Toast notification component
 function ToastNotification({ toast, onClose }: { toast: Toast; onClose: () => void }) {
