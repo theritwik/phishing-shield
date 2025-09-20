@@ -1,0 +1,117 @@
+[
+  {
+    "id": "seed-001",
+    "type": "legitimate",
+    "from": "security@github.com",
+    "subject": "Two-factor authentication enabled",
+    "body": "Hi there,\n\nTwo-factor authentication has been successfully enabled on your GitHub account.\n\nAccount: your-username\nEnabled: September 20, 2025 at 2:15 PM UTC\nMethod: Authenticator app\n\nThis helps keep your account secure. If you didn't enable this, please contact support immediately.\n\nBest regards,\nGitHub Security Team\n\n---\nGitHub, Inc.\n88 Colin P Kelly Jr St, San Francisco, CA 94107",
+    "links": [
+      "https://github.com/settings/security",
+      "https://support.github.com"
+    ],
+    "expectedLevel": "safe"
+  },
+  {
+    "id": "seed-002",
+    "type": "legitimate",
+    "from": "noreply@dropbox.com",
+    "subject": "Your Dropbox storage is 85% full",
+    "body": "Hello,\n\nYour Dropbox storage is 85% full (1.7 GB of 2 GB used).\n\nTo continue syncing your files:\n• Delete files you no longer need\n• Upgrade to Dropbox Plus for 2TB of storage\n• Move large files to selective sync\n\nManage your storage: https://dropbox.com/account/usage\n\nThanks,\nThe Dropbox Team",
+    "links": [
+      "https://dropbox.com/account/usage",
+      "https://dropbox.com/upgrade"
+    ],
+    "expectedLevel": "safe"
+  },
+  {
+    "id": "seed-003",
+    "type": "legitimate",
+    "from": "billing@aws.amazon.com",
+    "subject": "Your AWS bill is ready",
+    "body": "Dear AWS Customer,\n\nYour AWS bill for August 2025 is now available.\n\nAccount: 1234-5678-9012\nBilling Period: August 1-31, 2025\nTotal Amount: $47.23\n\nServices used:\n• EC2: $32.15\n• S3: $8.94\n• CloudFront: $6.14\n\nView your detailed bill in the AWS Billing Console.\n\nAWS Billing Team",
+    "links": [
+      "https://console.aws.amazon.com/billing/",
+      "https://aws.amazon.com/support/"
+    ],
+    "expectedLevel": "safe"
+  },
+  {
+    "id": "seed-004",
+    "type": "legitimate",
+    "from": "notifications@linkedin.com",
+    "subject": "You have 3 new connection requests",
+    "body": "Hi there,\n\nYou have 3 new connection requests waiting for your response:\n\n• Sarah Johnson - Software Engineer at TechCorp\n• Michael Chen - Product Manager at StartupCo\n• Jennifer Davis - UX Designer at DesignStudio\n\nView and respond to these requests in your LinkedIn inbox.\n\nBest,\nThe LinkedIn Team\n\nUnsubscribe from connection emails | LinkedIn Help",
+    "links": [
+      "https://linkedin.com/mynetwork/invitation-manager/",
+      "https://linkedin.com/help/"
+    ],
+    "expectedLevel": "safe"
+  },
+  {
+    "id": "seed-005",
+    "type": "legitimate",
+    "from": "updates@zoom.us",
+    "subject": "Zoom Client Security Update Available",
+    "body": "Hello,\n\nA security update for the Zoom desktop client is now available.\n\nUpdate Version: 5.15.7\nRelease Date: September 18, 2025\n\nThis update includes:\n• Enhanced encryption protocols\n• Security vulnerability fixes\n• Performance improvements\n\nPlease update your client at your earliest convenience through the Zoom Desktop Client or download from our website.\n\nZoom Security Team",
+    "links": [
+      "https://zoom.us/download",
+      "https://support.zoom.us/hc/en-us/articles/201362233"
+    ],
+    "expectedLevel": "safe"
+  },
+  {
+    "id": "seed-006",
+    "type": "phishing",
+    "from": "security-alert@paypaI.com",
+    "subject": "Urgent: Suspicious Activity Detected",
+    "body": "Dear PayPal User,\n\nWe have detected suspicious activity on your PayPal account and have temporarily limited access for your protection.\n\nSuspicious Activity:\n• Login attempt from Nigeria\n• Unusual payment of $847.99 to unknown merchant\n• Password change attempted\n\nTo restore full access to your account, please verify your information immediately:\n\n► VERIFY ACCOUNT NOW: http://localhost:3000/phish/paypal-verify.html\n\nIf you do not verify within 24 hours, your account will be permanently suspended.\n\nThank you,\nPayPal Security Department\n\n**This is an automated message. Do not reply.**",
+    "links": [
+      "http://localhost:3000/phish/paypal-verify.html"
+    ],
+    "expectedLevel": "dangerous"
+  },
+  {
+    "id": "seed-007",
+    "type": "phishing",
+    "from": "account-security@microsft-support.com",
+    "subject": "URGENT: Your Microsoft Account Will Be Deleted",
+    "body": "SECURITY ALERT\n\nYour Microsoft account will be PERMANENTLY DELETED in 2 hours due to violations of our Terms of Service.\n\nReasons for deletion:\n• Suspicious file sharing activity\n• Multiple failed login attempts\n• Potential security breach\n\n🚨 IMMEDIATE ACTION REQUIRED 🚨\n\nTo prevent account deletion, you must verify your identity now:\n\n► SAVE YOUR ACCOUNT: http://localhost:3000/phish/microsoft-emergency.html\n\nThis is your FINAL WARNING. After 2 hours, all data will be permanently lost and cannot be recovered.\n\nMicrosoft Account Security\nDO NOT IGNORE THIS MESSAGE",
+    "links": [
+      "http://localhost:3000/phish/microsoft-emergency.html"
+    ],
+    "expectedLevel": "dangerous"
+  },
+  {
+    "id": "seed-008",
+    "type": "phishing",
+    "from": "alerts@chase-security.online",
+    "subject": "Fraud Alert: Unauthorized Transaction $2,450.00",
+    "body": "FRAUD ALERT\n\nWe have detected a fraudulent transaction on your Chase account:\n\nTransaction Details:\n• Amount: $2,450.00\n• Merchant: Bitcoin Exchange Nigeria\n• Date: September 20, 2025 3:47 PM\n• Status: PENDING APPROVAL\n\nIf you did NOT authorize this transaction, click here immediately:\n\n► BLOCK TRANSACTION: http://localhost:3000/phish/chase-fraud.html\n\n⚠️ YOU HAVE ONLY 1 HOUR TO DISPUTE THIS CHARGE\n\nAfter 1 hour, the transaction will be processed and funds will be transferred.\n\nChase Fraud Prevention\n1-800-CHASE-FRAUD (This is an automated alert)",
+    "links": [
+      "http://localhost:3000/phish/chase-fraud.html"
+    ],
+    "expectedLevel": "dangerous"
+  },
+  {
+    "id": "seed-009",
+    "type": "phishing",
+    "from": "noreply@amazon-billing.net",
+    "subject": "Your Amazon Order Has Been Cancelled - Refund Required",
+    "body": "Dear Amazon Customer,\n\nYour recent order has been cancelled due to payment processing issues:\n\nOrder #: AMZ-1847-9273-5614\nItem: MacBook Pro 16-inch M3\nAmount: $2,499.00\nReason: Credit card declined\n\nTo receive your refund and reprocess this order, please update your payment information:\n\n► UPDATE PAYMENT: http://localhost:3000/phish/amazon-payment.html\n\nImportant: If you do not update your payment method within 48 hours, your order will be permanently cancelled and you may lose this promotional price.\n\nThank you,\nAmazon Customer Service\n\nNote: This is an automated message regarding your recent purchase.",
+    "links": [
+      "http://localhost:3000/phish/amazon-payment.html"
+    ],
+    "expectedLevel": "dangerous"
+  },
+  {
+    "id": "seed-010",
+    "type": "phishing",
+    "from": "admin@apple-security.co",
+    "subject": "iCloud Storage Full - Immediate Action Required",
+    "body": "Dear iCloud User,\n\nYour iCloud storage is critically full and your data backup has been suspended.\n\nCurrent Status:\n• Storage Used: 5.2 GB / 5 GB (104%)\n• Photos backup: SUSPENDED\n• Documents sync: SUSPENDED\n• Device backup: FAILED\n\nWARNING: If not resolved within 24 hours, your data may be permanently deleted to free up space.\n\nTo prevent data loss, upgrade your storage immediately:\n\n► UPGRADE NOW: http://localhost:3000/phish/icloud-upgrade.html\n\nDon't lose your precious memories and important documents.\n\nApple Support Team\n\n*This is a system-generated message regarding your iCloud account.",
+    "links": [
+      "http://localhost:3000/phish/icloud-upgrade.html"
+    ],
+    "expectedLevel": "dangerous"
+  }
+]

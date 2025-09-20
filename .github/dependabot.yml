@@ -1,0 +1,76 @@
+version: 2
+updates:
+  # Root package.json
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+    open-pull-requests-limit: 5
+    reviewers:
+      - "phishing-shield-team"
+    assignees:
+      - "phishing-shield-team"
+    commit-message:
+      prefix: "chore"
+      prefix-development: "chore"
+      include: "scope"
+
+  # Server workspace
+  - package-ecosystem: "npm"
+    directory: "/server"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+    open-pull-requests-limit: 3
+    reviewers:
+      - "phishing-shield-team"
+    assignees:
+      - "phishing-shield-team"
+    commit-message:
+      prefix: "chore(server)"
+
+  # Dashboard workspace
+  - package-ecosystem: "npm"
+    directory: "/dashboard"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+    open-pull-requests-limit: 3
+    reviewers:
+      - "phishing-shield-team"
+    assignees:
+      - "phishing-shield-team"
+    commit-message:
+      prefix: "chore(dashboard)"
+
+  # Extension workspace
+  - package-ecosystem: "npm"
+    directory: "/extension"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+    open-pull-requests-limit: 3
+    reviewers:
+      - "phishing-shield-team"
+    assignees:
+      - "phishing-shield-team"
+    commit-message:
+      prefix: "chore(extension)"
+
+  # GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 2
+    reviewers:
+      - "phishing-shield-team"
+    assignees:
+      - "phishing-shield-team"
+    commit-message:
+      prefix: "chore(ci)"

@@ -1,0 +1,380 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Content Analysis and Reasons > Brand Mismatch Detection > should generate brand mismatch reasons snapshot > brand-mismatch-analysis 1`] = `
+[
+  {
+    "brandMentions": [
+      "paypal",
+    ],
+    "brandMismatch": true,
+    "content": "PayPal Security Alert",
+    "domain": "payp4l-verify.com",
+    "reasons": [
+      "Brand mentioned but domain doesn't match: paypal",
+    ],
+  },
+  {
+    "brandMentions": [
+      "microsoft",
+    ],
+    "brandMismatch": true,
+    "content": "Microsoft Account Team",
+    "domain": "microsft-login.net",
+    "reasons": [
+      "Brand mentioned but domain doesn't match: microsoft",
+    ],
+  },
+  {
+    "brandMentions": [
+      "apple",
+    ],
+    "brandMismatch": true,
+    "content": "Apple ID Security",
+    "domain": "apple-id-verify.co",
+    "reasons": [
+      "Brand mentioned but domain doesn't match: apple",
+    ],
+  },
+  {
+    "brandMentions": [
+      "google",
+    ],
+    "brandMismatch": true,
+    "content": "Google Account Recovery",
+    "domain": "google-recovery.online",
+    "reasons": [
+      "Brand mentioned but domain doesn't match: google",
+    ],
+  },
+]
+`;
+
+exports[`Content Analysis and Reasons > Comprehensive Reasons Generation > should generate comprehensive reasons for complex phishing scenarios > comprehensive-phishing-analysis 1`] = `
+[
+  {
+    "analysis": {
+      "brandMentions": [
+        "paypal",
+      ],
+      "brandMismatch": true,
+      "credentialKeywords": [
+        "login",
+        "verify",
+      ],
+      "hasPasswordFields": true,
+      "socialEngineering": {
+        "detected": true,
+        "tactics": [
+          "manipulation_language",
+          "fear_tactics",
+        ],
+      },
+      "urgencyIndicators": [
+        "urgent",
+        "immediately",
+      ],
+    },
+    "scenario": "PayPal Account Verification",
+    "scores": [
+      {
+        "feature": "password_field",
+        "points": 20,
+        "reason": "Login form with password field detected",
+      },
+      {
+        "feature": "credential_keywords",
+        "points": 6,
+        "reason": "Credential harvesting keywords detected: login, verify",
+      },
+      {
+        "feature": "brand_mismatch",
+        "points": 20,
+        "reason": "Brand mentioned but domain doesn't match: paypal",
+      },
+      {
+        "feature": "urgency",
+        "points": 5,
+        "reason": "Urgency tactics detected: urgent, immediately",
+      },
+      {
+        "feature": "social_engineering",
+        "points": 4,
+        "reason": "Social engineering tactics: manipulation_language, fear_tactics",
+      },
+    ],
+    "totalScore": 55,
+  },
+  {
+    "analysis": {
+      "brandMentions": [
+        "microsoft",
+      ],
+      "brandMismatch": true,
+      "credentialKeywords": [
+        "password",
+        "confirm",
+        "recovery",
+      ],
+      "hasPasswordFields": true,
+      "socialEngineering": {
+        "detected": true,
+        "tactics": [
+          "fear_tactics",
+        ],
+      },
+      "urgencyIndicators": [],
+    },
+    "scenario": "Microsoft Account Recovery",
+    "scores": [
+      {
+        "feature": "password_field",
+        "points": 20,
+        "reason": "Login form with password field detected",
+      },
+      {
+        "feature": "credential_keywords",
+        "points": 9,
+        "reason": "Credential harvesting keywords detected: password, confirm, recovery",
+      },
+      {
+        "feature": "brand_mismatch",
+        "points": 20,
+        "reason": "Brand mentioned but domain doesn't match: microsoft",
+      },
+      {
+        "feature": "social_engineering",
+        "points": 2,
+        "reason": "Social engineering tactics: fear_tactics",
+      },
+    ],
+    "totalScore": 51,
+  },
+  {
+    "analysis": {
+      "brandMentions": [],
+      "brandMismatch": false,
+      "credentialKeywords": [
+        "verify",
+      ],
+      "hasPasswordFields": true,
+      "socialEngineering": {
+        "detected": true,
+        "tactics": [
+          "fear_tactics",
+        ],
+      },
+      "urgencyIndicators": [],
+    },
+    "scenario": "Bank Fraud Alert",
+    "scores": [
+      {
+        "feature": "password_field",
+        "points": 20,
+        "reason": "Login form with password field detected",
+      },
+      {
+        "feature": "credential_keywords",
+        "points": 3,
+        "reason": "Credential harvesting keywords detected: verify",
+      },
+      {
+        "feature": "social_engineering",
+        "points": 2,
+        "reason": "Social engineering tactics: fear_tactics",
+      },
+    ],
+    "totalScore": 25,
+  },
+]
+`;
+
+exports[`Content Analysis and Reasons > Comprehensive Reasons Generation > should generate minimal reasons for legitimate content > legitimate-content-analysis 1`] = `
+[
+  {
+    "scenario": "GitHub Security Notification",
+    "scores": [
+      {
+        "feature": "social_engineering",
+        "points": 4,
+        "reason": "Social engineering tactics: manipulation_language, fear_tactics",
+      },
+    ],
+    "totalScore": 4,
+  },
+  {
+    "scenario": "Newsletter Subscription",
+    "scores": [
+      {
+        "feature": "social_engineering",
+        "points": 4,
+        "reason": "Social engineering tactics: manipulation_language, fear_tactics",
+      },
+    ],
+    "totalScore": 4,
+  },
+]
+`;
+
+exports[`Content Analysis and Reasons > Urgency Indicators Detection > should create urgency indicators snapshot > urgency-indicators-analysis 1`] = `
+[
+  {
+    "content": "URGENT: Account suspension in 2 hours",
+    "indicators": [
+      "urgent",
+    ],
+    "reasons": [],
+  },
+  {
+    "content": "Immediate verification required - act now",
+    "indicators": [
+      "act now",
+    ],
+    "reasons": [],
+  },
+  {
+    "content": "WARNING: Unauthorized access detected - secure immediately",
+    "indicators": [
+      "immediately",
+    ],
+    "reasons": [],
+  },
+  {
+    "content": "Time sensitive: Confirm within 24 hours or lose access",
+    "indicators": [
+      "within 24 hours",
+      "time sensitive",
+    ],
+    "reasons": [],
+  },
+  {
+    "content": "Emergency security alert - respond immediately",
+    "indicators": [
+      "immediately",
+    ],
+    "reasons": [],
+  },
+]
+`;
+
+exports[`Integrated Scoring System > Feature Score Combinations > should create snapshot of complex scoring scenarios > complex-scoring-scenarios 1`] = `
+[
+  {
+    "confidence": 0.94,
+    "description": "High Risk - Strong indicators of phishing attempt",
+    "features": [
+      {
+        "feature": "ip_host",
+        "points": 25,
+        "reason": "Raw IP address used instead of domain name",
+      },
+      {
+        "feature": "password_field",
+        "points": 20,
+        "reason": "Login form detected on suspicious site",
+      },
+      {
+        "feature": "urgency_indicators",
+        "points": 10,
+        "reason": "Urgent language: "immediate action required"",
+      },
+    ],
+    "name": "IP-based phishing with urgency",
+    "riskLevel": "red",
+    "totalScore": 55,
+  },
+  {
+    "confidence": 0.84,
+    "description": "High Risk - Strong indicators of phishing attempt",
+    "features": [
+      {
+        "feature": "brand_mismatch",
+        "points": 20,
+        "reason": "PayPal mentioned but domain is payp4l-security.com",
+      },
+      {
+        "feature": "credential_keywords",
+        "points": 10,
+        "reason": "Contains: verify, account, confirm",
+      },
+      {
+        "feature": "non_https",
+        "points": 10,
+        "reason": "Using unencrypted HTTP connection",
+      },
+    ],
+    "name": "Brand spoofing with typosquatting",
+    "riskLevel": "red",
+    "totalScore": 40,
+  },
+  {
+    "confidence": 0.5,
+    "description": "Low Risk - Appears to be legitimate",
+    "features": [],
+    "name": "Legitimate business communication",
+    "riskLevel": "green",
+    "totalScore": 0,
+  },
+  {
+    "confidence": 0.66,
+    "description": "Medium Risk - Suspicious characteristics detected",
+    "features": [
+      {
+        "feature": "url_shortener",
+        "points": 10,
+        "reason": "Uses bit.ly URL shortening service",
+      },
+      {
+        "feature": "urgency_indicators",
+        "points": 10,
+        "reason": "Contains urgency language",
+      },
+    ],
+    "name": "Suspicious but borderline",
+    "riskLevel": "yellow",
+    "totalScore": 20,
+  },
+]
+`;
+
+exports[`Phishing Detection Score Boundaries > Default Scoring Weights > should have correct default weights > default-scoring-weights 1`] = `
+{
+  "brandMismatch": 20,
+  "credentialKeywords": 10,
+  "ipHost": 25,
+  "multipleRedirects": 10,
+  "nonHttps": 10,
+  "passwordField": 20,
+  "punycode": 20,
+  "shortener": 10,
+  "spellingAnomaly": 5,
+  "urgency": 10,
+}
+`;
+
+exports[`URL Heuristics and Analysis > IP Host Detection > should generate correct reasons for IP hosts > ip-host-reasons 1`] = `
+[
+  "URL uses raw IP address instead of domain name",
+  "URL contains suspicious patterns: numeric_domain",
+]
+`;
+
+exports[`URL Heuristics and Analysis > Suspicious URL Patterns > should generate comprehensive suspicious patterns snapshot > suspicious-url-patterns 1`] = `
+[
+  {
+    "patterns": [],
+    "url": "https://payp4l-verify-now.com/urgent",
+  },
+  {
+    "patterns": [],
+    "url": "https://secure-microsft-login.net/update",
+  },
+  {
+    "patterns": [],
+    "url": "https://amazon-billing-suspended.co/verify",
+  },
+  {
+    "patterns": [],
+    "url": "https://urgent-bank-security.online/confirm",
+  },
+]
+`;

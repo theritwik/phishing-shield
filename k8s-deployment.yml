@@ -1,0 +1,213 @@
+# Kubernetes Deployment Configuration
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: phishing-shield
+  labels:
+    app: phishing-shield
+---
+# API Service Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: phishing-shield-api
+  namespace: phishing-shield
+  labels:
+    app: phishing-shield-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: phishing-shield-api
+  template:
+    metadata:
+      labels:
+        app: phishing-shield-api
+    spec:
+      containers:
+      - name: api
+        image: ghcr.io/username/phishing-shield/api:latest
+        ports:
+        - containerPort: 8080
+        env:
+        - name: NODE_ENV
+          value: "production"
+        - name: PORT
+          value: "8080"
+        - name: LOG_LEVEL
+          value: "info"
+        - name: PLAYWRIGHT_BROWSERS_PATH
+          value: "/ms-playwright"
+        - name: DOCKER_CONTAINER
+          value: "true"
+        - name: CORS_ORIGINS
+          valueFrom:
+            configMapKeyRef:
+              name: phishing-shield-config
+              key: CORS_ORIGINS
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "500m"
+          limits:
+            memory: "2Gi"
+            cpu: "1000m"
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          successThreshold: 1
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 15
+          periodSeconds: 5
+          timeoutSeconds: 3
+          successThreshold: 1
+          failureThreshold: 3
+---
+# API Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: phishing-shield-api-service
+  namespace: phishing-shield
+  labels:
+    app: phishing-shield-api
+spec:
+  selector:
+    app: phishing-shield-api
+  ports:
+  - port: 8080
+    targetPort: 8080
+    protocol: TCP
+  type: ClusterIP
+---
+# Dashboard Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: phishing-shield-dashboard
+  namespace: phishing-shield
+  labels:
+    app: phishing-shield-dashboard
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: phishing-shield-dashboard
+  template:
+    metadata:
+      labels:
+        app: phishing-shield-dashboard
+    spec:
+      containers:
+      - name: dashboard
+        image: ghcr.io/username/phishing-shield/dashboard:latest
+        ports:
+        - containerPort: 3000
+        env:
+        - name: NODE_ENV
+          value: "production"
+        - name: PORT
+          value: "3000"
+        - name: NEXT_PUBLIC_API_BASE_URL
+          value: "http://phishing-shield-api-service:8080"
+        - name: NEXT_PUBLIC_APP_NAME
+          value: "Phishing Shield"
+        - name: NEXT_PUBLIC_ENABLE_DEMO_MODE
+          value: "true"
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /api/health
+            port: 3000
+          initialDelaySeconds: 45
+          periodSeconds: 10
+          timeoutSeconds: 5
+          successThreshold: 1
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /api/health
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 5
+          timeoutSeconds: 3
+          successThreshold: 1
+          failureThreshold: 3
+---
+# Dashboard Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: phishing-shield-dashboard-service
+  namespace: phishing-shield
+  labels:
+    app: phishing-shield-dashboard
+spec:
+  selector:
+    app: phishing-shield-dashboard
+  ports:
+  - port: 3000
+    targetPort: 3000
+    protocol: TCP
+  type: ClusterIP
+---
+# Ingress for external access
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: phishing-shield-ingress
+  namespace: phishing-shield
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  tls:
+  - hosts:
+    - api.phishing-shield.com
+    - dashboard.phishing-shield.com
+    secretName: phishing-shield-tls
+  rules:
+  - host: api.phishing-shield.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: phishing-shield-api-service
+            port:
+              number: 8080
+  - host: dashboard.phishing-shield.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: phishing-shield-dashboard-service
+            port:
+              number: 3000
+---
+# ConfigMap for environment configuration
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: phishing-shield-config
+  namespace: phishing-shield
+data:
+  CORS_ORIGINS: "https://dashboard.phishing-shield.com"
+  API_BASE_URL: "https://api.phishing-shield.com"

@@ -1,0 +1,69 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Phishing Detection System > Snapshots > should create consistent scoring snapshots 1`] = `
+{
+  "confidence": 0.97,
+  "featureCount": 8,
+  "reasons": [
+    "High Risk - Strong indicators of phishing attempt (Score: 97)",
+    "🔴 Critical Indicators:",
+    "  • URL uses raw IP address instead of domain name (+25 points)",
+    "  • Login form with password field detected (+20 points)",
+    "  • Brand mentioned but domain doesn't match: paypal (+20 points)",
+  ],
+  "riskLevel": "red",
+  "scores": [
+    {
+      "feature": "ip_host",
+      "points": 25,
+    },
+    {
+      "feature": "non_https",
+      "points": 10,
+    },
+    {
+      "feature": "suspicious_url_patterns",
+      "points": 3,
+    },
+    {
+      "feature": "password_field",
+      "points": 20,
+    },
+    {
+      "feature": "credential_keywords",
+      "points": 10,
+    },
+    {
+      "feature": "brand_mismatch",
+      "points": 20,
+    },
+    {
+      "feature": "urgency",
+      "points": 5,
+    },
+    {
+      "feature": "social_engineering",
+      "points": 4,
+    },
+  ],
+  "totalScore": 97,
+}
+`;
+
+exports[`Phishing Detection System > Snapshots > should create snapshots for legitimate content 1`] = `
+{
+  "featureCount": 2,
+  "riskLevel": "green",
+  "scores": [
+    {
+      "feature": "credential_keywords",
+      "points": 3,
+    },
+    {
+      "feature": "social_engineering",
+      "points": 2,
+    },
+  ],
+  "totalScore": 5,
+}
+`;

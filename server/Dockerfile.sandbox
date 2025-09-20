@@ -1,0 +1,52 @@
+# Dockerfile for Playwright Sandbox
+FROM mcr.microsoft.com/playwright:v1.40.1-jammy
+
+# Set environment variables for Docker container
+ENV DOCKER_CONTAINER=true
+ENV NODE_ENV=production
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+
+# Create app directory
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+COPY tsconfig.json ./
+
+# Install dependencies
+RUN npm ci --only=production
+
+# Copy source code
+COPY src/ ./src/
+
+# Build application
+RUN npm run build
+
+# Create non-root user for security
+RUN groupadd -r phishing-shield && useradd -r -g phishing-shield -G audio,video phishing-shield \
+    && mkdir -p /home/phishing-shield/tmp \
+    && chown -R phishing-shield:phishing-shield /home/phishing-shield \
+    && chown -R phishing-shield:phishing-shield /app
+
+# Switch to non-root user
+USER phishing-shield
+
+# Expose port
+EXPOSE 3000
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+  CMD node -e "
+    const http = require('http');
+    const options = { hostname: 'localhost', port: 3000, path: '/healthz', timeout: 5000 };
+    const req = http.request(options, (res) => {
+      if (res.statusCode === 200) process.exit(0);
+      else process.exit(1);
+    });
+    req.on('error', () => process.exit(1));
+    req.on('timeout', () => process.exit(1));
+    req.end();
+  "
+
+# Start application
+CMD ["node", "dist/index.js"]

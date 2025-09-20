@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Phishing Shield Banner",
+  "version": "1.0.0",
+  "description": "Real-time phishing protection banner for email interfaces",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["http://localhost:3000/demo/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Phishing Shield Banner"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["content.js"],
+      "matches": ["http://localhost:3000/*"]
+    }
+  ]
+}

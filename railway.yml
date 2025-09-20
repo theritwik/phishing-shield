@@ -1,0 +1,50 @@
+# Railway Configuration
+# Deploy both API and Dashboard services
+
+services:
+  phishing-shield-api:
+    source: ./server
+    build:
+      buildCommand: npm run build
+      startCommand: npm start
+    environment:
+      NODE_ENV: production
+      PORT: 8080
+      LOG_LEVEL: info
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      DOCKER_CONTAINER: true
+    healthcheck:
+      path: /healthz
+      timeout: 30
+      interval: 60
+    resources:
+      memory: 2048
+      cpu: 1000
+    
+  phishing-shield-dashboard:
+    source: ./dashboard
+    build:
+      buildCommand: npm run build
+      startCommand: npm start
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      NEXT_PUBLIC_APP_NAME: "Phishing Shield"
+      NEXT_PUBLIC_ENABLE_DEMO_MODE: true
+    healthcheck:
+      path: /api/health
+      timeout: 30
+      interval: 60
+    resources:
+      memory: 1024
+      cpu: 500
+
+# Auto-deploy configuration
+deployment:
+  triggers:
+    - branch: main
+      auto: true
+  
+# Environment variables (set via Railway CLI or dashboard)
+# CORS_ORIGINS will be set after dashboard deployment
+# NEXT_PUBLIC_API_BASE_URL will be set to API service URL

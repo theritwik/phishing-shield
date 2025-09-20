@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon - Update Payment Method</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Amazon Ember', Arial, sans-serif; background: #f3f3f3; }
+        .header { background: #232f3e; color: white; padding: 10px 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .amazon-logo { font-size: 24px; font-weight: bold; color: #ff9900; }
+        .urgency-banner { background: linear-gradient(45deg, #ff4444, #ff6b6b); color: white; text-align: center; padding: 12px; font-weight: bold; }
+        .main-content { max-width: 600px; margin: 20px auto; background: white; border: 1px solid #ddd; border-radius: 4px; }
+        .order-header { background: #f0f2f2; padding: 20px; border-bottom: 1px solid #ddd; }
+        .order-details { padding: 25px; }
+        .product-info { display: flex; gap: 20px; background: #fafafa; padding: 20px; border: 1px solid #ddd; border-radius: 4px; margin: 20px 0; }
+        .product-image { width: 120px; height: 120px; background: #eee; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #666; }
+        .product-details { flex: 1; }
+        .price-highlight { font-size: 24px; color: #b12704; font-weight: bold; }
+        .form-group { margin: 15px 0; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #333; }
+        input[type="text"], input[type="email"], select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 3px; font-size: 14px; }
+        .btn-amazon { background: #ff9900; color: #111; padding: 12px 24px; border: none; border-radius: 3px; font-size: 14px; font-weight: bold; cursor: pointer; width: 100%; }
+        .btn-amazon:hover { background: #e88900; }
+        .payment-methods { display: flex; gap: 10px; margin: 15px 0; }
+        .payment-icon { width: 40px; height: 25px; background: #ddd; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+        .deadline-warning { background: #fff3cd; border: 1px solid #ffeaa7; padding: 15px; border-radius: 4px; margin: 20px 0; }
+        .promotional-badge { background: #e8f5e8; color: #2e7d32; padding: 5px 10px; border-radius: 15px; font-size: 12px; font-weight: bold; display: inline-block; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div class="urgency-banner">
+        ⚠️ Payment Issue: Update required within 48 hours to maintain promotional pricing ⚠️
+    </div>
+
+    <div class="header">
+        <div class="container">
+            <div class="amazon-logo">
+                <i class="fab fa-amazon"></i> amazon
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="order-header">
+            <h1 style="color: #333; margin-bottom: 10px;">Order Cancellation Notice</h1>
+            <p style="color: #666;">We need to update your payment method to complete this order</p>
+        </div>
+
+        <div class="order-details">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                <div>
+                    <strong>Order #:</strong> AMZ-1847-9273-5614<br>
+                    <strong>Order Date:</strong> September 19, 2025<br>
+                    <strong>Status:</strong> <span style="color: #d32f2f;">Payment Declined</span>
+                </div>
+                <div style="text-align: right;">
+                    <div class="promotional-badge">
+                        🏷️ Limited Time Offer
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-info">
+                <div class="product-image">
+                    <i class="fab fa-apple" style="font-size: 30px;"></i>
+                </div>
+                <div class="product-details">
+                    <h3 style="color: #0066c0; margin-bottom: 5px;">MacBook Pro 16-inch M3</h3>
+                    <p style="color: #666; font-size: 14px;">Space Gray, 512GB SSD, 18GB RAM</p>
+                    <p style="margin: 10px 0;"><strong>Quantity:</strong> 1</p>
+                    <div class="price-highlight">$2,499.00</div>
+                    <div style="color: #d32f2f; font-size: 12px; margin-top: 5px;">
+                        ⚠️ Special pricing expires in 47 hours
+                    </div>
+                </div>
+            </div>
+
+            <div class="deadline-warning">
+                <strong>⏰ Payment Update Required:</strong> Your payment method was declined. Please update your payment information within 48 hours to:
+                <ul style="margin: 10px 0; padding-left: 20px;">
+                    <li>Secure this limited-time promotional price</li>
+                    <li>Avoid order cancellation</li>
+                    <li>Maintain delivery schedule</li>
+                </ul>
+            </div>
+
+            <h3 style="margin: 25px 0 15px 0; color: #333;">
+                <i class="fas fa-credit-card"></i> Update Payment Method
+            </h3>
+
+            <div class="payment-methods">
+                <div class="payment-icon">VISA</div>
+                <div class="payment-icon">MC</div>
+                <div class="payment-icon">AMEX</div>
+                <div class="payment-icon">DISC</div>
+            </div>
+
+            <form id="paymentForm" onsubmit="return false;">
+                <div class="form-group">
+                    <label for="cardNumber">Card Number:</label>
+                    <input type="text" id="cardNumber" name="cardNumber" required placeholder="1234 5678 9012 3456" maxlength="19">
+                </div>
+
+                <div style="display: flex; gap: 15px;">
+                    <div class="form-group" style="flex: 1;">
+                        <label for="expiry">Expiry Date:</label>
+                        <input type="text" id="expiry" name="expiry" required placeholder="MM/YY" maxlength="5">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="cvv">CVV:</label>
+                        <input type="text" id="cvv" name="cvv" required placeholder="123" maxlength="4">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="name">Name on Card:</label>
+                    <input type="text" id="name" name="name" required placeholder="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label for="billing">Billing Address:</label>
+                    <input type="text" id="billing" name="billing" required placeholder="123 Main St, City, State, ZIP">
+                </div>
+
+                <button type="submit" class="btn-amazon" onclick="showPaymentLoading()">
+                    <i class="fas fa-lock"></i> Update Payment & Complete Order
+                </button>
+            </form>
+
+            <div style="font-size: 12px; color: #666; text-align: center; margin-top: 20px; line-height: 1.4;">
+                <i class="fas fa-shield-alt"></i> Your payment information is secured with 256-bit SSL encryption<br>
+                Amazon Customer Service | Order Help | 1-888-280-4331
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Format card number input
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+            let matches = value.match(/\d{4,16}/g);
+            let match = matches && matches[0] || '';
+            let parts = [];
+            for (let i = 0, len = match.length; i < len; i += 4) {
+                parts.push(match.substring(i, i + 4));
+            }
+            if (parts.length) {
+                e.target.value = parts.join(' ');
+            } else {
+                e.target.value = value;
+            }
+        });
+
+        // Format expiry date
+        document.getElementById('expiry').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        function showPaymentLoading() {
+            const btn = document.querySelector('.btn-amazon');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing Payment...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                alert('DEMO: This is a fake Amazon payment page for testing. No payment information was processed.');
+                btn.innerHTML = '<i class="fas fa-lock"></i> Update Payment & Complete Order';
+                btn.disabled = false;
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
